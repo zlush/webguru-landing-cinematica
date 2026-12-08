@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ChevronRight, ChevronDown, Menu, X, MapPin, Phone, Mail, Globe, LogIn } from 'lucide-react'
+import { ChevronDown, Menu, X } from 'lucide-react'
 import { CONTACT, waHref, NAV_LINKS, NAV_ROUTES, NICHE_ROUTES, APP_URL } from '../lib/site'
 
 /* Shared site chrome: navbar, footer and the floating WhatsApp button.
@@ -9,9 +9,9 @@ import { CONTACT, waHref, NAV_LINKS, NAV_ROUTES, NICHE_ROUTES, APP_URL } from '.
 
 /* Desplegable de rubros (escritorio).
 
-   Abre por clic y no por hover: en un navbar flotante el hover dispara el panel
-   al pasar de largo hacia el CTA, y además el hover no existe en táctil. El
-   clic funciona igual en los tres casos. */
+   Abre por clic y no por hover: en una barra el hover dispara el panel al pasar
+   de largo hacia el CTA, y además el hover no existe en táctil. El clic
+   funciona igual en los tres casos. */
 function NicheMenu({ pathname }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
@@ -40,27 +40,27 @@ function NicheMenu({ pathname }) {
         onClick={() => setOpen(o => !o)}
         aria-expanded={open}
         aria-haspopup="true"
-        className={`inline-flex items-center gap-1 text-sm font-medium transition-colors
-          ${active || open ? 'text-white' : 'text-white/80 hover:text-white'}`}
+        className={`inline-flex items-center gap-1 text-[15px] transition-colors
+          ${active || open ? 'text-[var(--ink)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'}`}
       >
         Rubros
         <ChevronDown size={14} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
 
+      {/* El panel sí flota sobre la página: es el único lugar del sitio con
+          sombra, porque es lo único que de verdad está encima de algo. */}
       {open && (
-        <div
-          className="absolute left-1/2 -translate-x-1/2 top-full mt-4 w-72 card-surface rounded-2xl
-            shadow-2xl shadow-black/50 p-2 z-50"
-        >
+        <div className="absolute left-1/2 -translate-x-1/2 top-full mt-5 w-80 rounded-[var(--radius)] p-2 z-50
+                        bg-[var(--raised)] shadow-[0_16px_40px_rgba(0,0,0,0.45)]">
           {NICHE_ROUTES.map(n => (
             <Link
               key={n.to}
               to={n.to}
               onClick={() => setOpen(false)}
-              className="block rounded-xl px-3 py-2.5 hover:bg-white/5 transition-colors"
+              className="block rounded-[var(--radius)] px-3 py-3 hover:bg-[var(--field)] transition-colors"
             >
-              <span className="block text-sm font-medium text-white">{n.label}</span>
-              <span className="block text-xs text-white/60 mt-0.5 leading-snug">{n.desc}</span>
+              <span className="block text-[15px] text-[var(--ink)]">{n.label}</span>
+              <span className="block t-small text-[var(--muted)] mt-0.5">{n.desc}</span>
             </Link>
           ))}
         </div>
@@ -71,9 +71,11 @@ function NicheMenu({ pathname }) {
 
 /* ──────────────────────────────────────────
    NAVBAR
+   Una barra simple: logo, cuatro enlaces y una sola acción. Fondo sólido del
+   color de la página, sin píldora flotante, sin vidrio y sin borde: se separa
+   del contenido por estar fija, no por una línea.
 ────────────────────────────────────────── */
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
   const onHome = pathname === '/'
@@ -83,197 +85,167 @@ export function Navbar() {
   const anchor = id => (onHome ? `#${id}` : `/#${id}`)
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 80)
-      if (menuOpen) setMenuOpen(false)
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    if (!menuOpen) return
+    const close = () => setMenuOpen(false)
+    window.addEventListener('scroll', close, { passive: true })
+    return () => window.removeEventListener('scroll', close)
   }, [menuOpen])
 
+  const link = 'text-[15px] text-[var(--muted)] hover:text-[var(--ink)] transition-colors'
+
+  /* La columna de la barra sigue a la de la página. La portada usa la grilla
+     nueva (.wrap, márgenes de 16 a 32px); las páginas interiores todavía usan
+     la columna anterior (max-w-6xl dentro de px-6 md:px-12), y con .wrap el
+     logo les quedaba hasta 224px a la izquierda del título. Cuando esas páginas
+     se rehagan con la grilla nueva, esto vuelve a ser .wrap en todas. */
+  const col = onHome ? 'wrap' : 'w-full max-w-6xl mx-auto'
+  const pad = onHome ? '' : 'px-6 md:px-12'
+
   return (
-    /* El radio cambia de golpe, sin transición: `transition-all` lo animaba
-       desde 9999px y, como el panel ya está alto antes de que termine, el
-       navegador escalaba el radio y la barra se veía como una elipse. Sólo
-       deben animarse color, borde y sombra — que es el morph del scroll. */
-    <nav className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl px-6 py-3
-      transition-[background-color,border-color,box-shadow] duration-500
-      ${menuOpen ? 'rounded-3xl nav-open' : 'rounded-full'}
-      ${scrolled || menuOpen || !onHome
-        ? 'card-surface shadow-2xl shadow-black/50'
-        : 'bg-black/40 backdrop-blur-md border border-white/10 shadow-lg shadow-black/30'}`}>
-      <div className="flex items-center justify-between">
-        <Link to="/" aria-label="WebGuru — ir al inicio">
-          <img src="/webguru-logo-dark.webp" alt="WebGuru" className="h-8 w-auto" />
+    <header className={`fixed inset-x-0 top-0 z-50 bg-[var(--bg)] ${pad}`}>
+      <nav className={`${col} flex items-center h-16 gap-8`} aria-label="Principal">
+        <Link to="/" aria-label="WebGuru, ir al inicio" className="shrink-0">
+          <img src="/webguru-logo-dark.webp" alt="WebGuru" width="305" height="120" className="h-8 w-auto" />
         </Link>
 
-        {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-6 xl:gap-7">
-          {NAV_LINKS.map(([l, id]) => (
-            <a key={l} href={anchor(id)} className="text-sm font-medium text-white/80 hover:text-white transition-colors">{l}</a>
-          ))}
+        <div className="hidden lg:flex items-center gap-7 ml-auto">
+          {NAV_LINKS.map(([l, id]) => <a key={l} href={anchor(id)} className={link}>{l}</a>)}
           <NicheMenu key={pathname} pathname={pathname} />
-          {NAV_ROUTES.map(([l, to]) => (
-            <Link key={l} to={to} className="text-sm font-medium text-white/80 hover:text-white transition-colors">{l}</Link>
-          ))}
-        </div>
-
-        {/* Desktop CTA
-            «Acceder» es para clientes actuales y «Agenda demo» para prospectos:
-            son dos públicos distintos, por eso el login va como enlace de texto
-            y no como otro botón que compita con el CTA principal. */}
-        <div className="hidden lg:flex items-center gap-4 xl:gap-5">
-          <a href={APP_URL}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-white/80 hover:text-white transition-colors">
-            <LogIn size={15} /> Acceder
-          </a>
+          {NAV_ROUTES.map(([l, to]) => <Link key={l} to={to} className={link}>{l}</Link>)}
+          {/* «Acceder» es para clientes actuales y «Agenda demo» para
+              prospectos: dos públicos, por eso el login es texto y no otro
+              botón que compita con la acción principal. */}
+          <a href={APP_URL} className={link}>Acceder</a>
           <a href={waHref('Quiero saber más de WebGuru')} target="_blank" rel="noopener noreferrer"
-            className="btn btn-primary text-sm py-2 px-5">
-            Agenda demo <ChevronRight size={14} />
+            className="btn btn-primary min-h-[40px] py-2 px-4 text-[15px]">
+            Agenda una demo
           </a>
         </div>
 
-        {/* Mobile Toggle */}
         <button
-          className="lg:hidden text-white p-3 -mr-1 grid place-items-center min-w-[44px] min-h-[44px]"
-          onClick={() => setMenuOpen(!menuOpen)}
+          className="lg:hidden ml-auto -mr-2 grid place-items-center min-w-[44px] min-h-[44px] text-[var(--ink)]"
+          onClick={() => setMenuOpen(o => !o)}
           aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={menuOpen}
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile Menu Dropdown
-          max-h iba en 400px con 447px de contenido: recortaba 47px y el botón
-          «Agenda demo» quedaba invisible en móvil. 80vh se adapta al alto real
-          de la pantalla, y overflow-y-auto garantiza que nada quede fuera de
-          alcance aunque el menú crezca. */}
-      <div className={`lg:hidden transition-[max-height,opacity,margin] duration-300 ease-in-out ${menuOpen ? 'max-h-[80vh] overflow-y-auto mt-4 opacity-100' : 'max-h-0 overflow-hidden opacity-0'}`}>
-        <div className="flex flex-col gap-4 py-4 border-t border-white/10">
-          {NAV_LINKS.map(([l, id]) => (
-            <a key={l} href={anchor(id)} onClick={() => setMenuOpen(false)} className="text-base font-medium text-white/80 hover:text-white transition-colors py-1">{l}</a>
-          ))}
-          {NAV_ROUTES.map(([l, to]) => (
-            <Link key={l} to={to} onClick={() => setMenuOpen(false)} className="text-base font-medium text-white/80 hover:text-white transition-colors py-1">{l}</Link>
-          ))}
-
-          {/* En móvil los rubros van desplegados, no dentro de otro acordeón:
-              son pocos, y un segundo nivel de toque para llegar a una página
-              comercial es fricción que no compra nada. */}
-          <div className="pt-3 border-t border-white/10">
-            <span className="block text-xs font-medium uppercase tracking-wider text-white/40 mb-2">
-              Rubros
-            </span>
-            {NICHE_ROUTES.map(n => (
-              <Link
-                key={n.to}
-                to={n.to}
-                onClick={() => setMenuOpen(false)}
-                className="block text-base font-medium text-white/80 hover:text-white transition-colors py-1"
-              >
-                {n.label}
-              </Link>
+      {/* Menú móvil. 80vh y overflow-y-auto: con un alto fijo se recortaba el
+          botón «Agenda demo» en pantallas bajas. */}
+      {menuOpen && (
+        <div className={`lg:hidden ${col} max-h-[80vh] overflow-y-auto pb-6`}>
+          <div className="flex flex-col gap-1 pt-2">
+            {NAV_LINKS.map(([l, id]) => (
+              <a key={l} href={anchor(id)} onClick={() => setMenuOpen(false)} className="t-lead py-2">{l}</a>
+            ))}
+            {NAV_ROUTES.map(([l, to]) => (
+              <Link key={l} to={to} onClick={() => setMenuOpen(false)} className="t-lead py-2">{l}</Link>
             ))}
           </div>
-          <div className="flex flex-col gap-3 mt-4">
-            <a href={APP_URL} onClick={() => setMenuOpen(false)}
-              className="btn btn-outline text-sm py-3 justify-center">
-              <LogIn size={15} /> Acceder a mi cuenta
+          {/* Los rubros van desplegados y no en otro acordeón: son pocos, y un
+              segundo toque para llegar a una página comercial es fricción. */}
+          <p className="t-small text-[var(--faint)] mt-5 mb-1">Rubros</p>
+          {NICHE_ROUTES.map(n => (
+            <Link key={n.to} to={n.to} onClick={() => setMenuOpen(false)} className="block t-body py-2">
+              {n.label}
+            </Link>
+          ))}
+          <div className="flex flex-col gap-3 mt-6">
+            <a href={APP_URL} onClick={() => setMenuOpen(false)} className="btn btn-outline justify-center">
+              Acceder a mi cuenta
             </a>
             <a href={waHref('Quiero saber más de WebGuru')} target="_blank" rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)} className="btn btn-primary text-sm py-3 justify-center">
-              Agenda demo <ChevronRight size={14} />
+              onClick={() => setMenuOpen(false)} className="btn btn-primary justify-center">
+              Agenda una demo
             </a>
           </div>
         </div>
-      </div>
-    </nav>
+      )}
+    </header>
   )
 }
 
 /* ──────────────────────────────────────────
    FOOTER
+   Invierte fondo y tinta y ocupa una pantalla: cuatro columnas arriba, el
+   nombre a todo lo ancho abajo. Con `reveal` queda fijo al fondo y la última
+   sección se desliza hacia arriba para destaparlo; solo la portada lo pide,
+   porque necesita que el contenido de encima tenga fondo y z-index propios.
 ────────────────────────────────────────── */
-export function Footer() {
+export function Footer({ reveal = false }) {
   const { pathname } = useLocation()
   const onHome = pathname === '/'
   const anchor = id => (onHome ? `#${id}` : `/#${id}`)
 
-  // Names here now match the cards that actually exist in the Features section.
   const plataforma = [
-    ['CRM Omnicanal', anchor('features')],
-    ['Asistente IA 24/7', anchor('features')],
-    ['Anti No-Show', anchor('features')],
-    ['Sitios Web & Landings', anchor('features')],
-    ['Automatizaciones', anchor('features')],
+    ['Bandeja omnicanal', anchor('plataforma')],
+    ['Asistente IA 24/7', anchor('plataforma')],
+    ['Recordatorios de citas', anchor('recordatorios')],
+    ['Precios', anchor('precios')],
     ['Calculadora de rentabilidad', '/calculadora'],
-    ...NICHE_ROUTES.map(n => [n.label, n.to]),
   ]
+  const rubros = NICHE_ROUTES.map(n => [n.label, n.to])
   const empresa = [
     ['Acceder a mi cuenta', APP_URL],
     ['Casos de éxito', anchor('testimonios')],
     ['Sobre nosotros', '/sobre-nosotros'],
     ['Blog', '/blog'],
     ['Partners', '/partners'],
-    ['Términos', '/terminos'],
-    ['Privacidad', '/privacidad'],
   ]
 
   // Rutas internas usan <Link>; anclas y dominios externos, <a>.
   const isRoute = href => href.startsWith('/') && !href.startsWith('/#')
+  const item = ([label, href]) => (
+    <li key={label}>
+      {isRoute(href)
+        ? <Link to={href} className="link block py-1.5">{label}</Link>
+        : <a href={href} className="link block py-1.5">{label}</a>}
+    </li>
+  )
 
   return (
-    <footer className="bg-wg-darker rounded-t-5xl px-6 md:px-16 pt-16 pb-10">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-        <div className="md:col-span-2">
-          <div className="mb-4">
-            <img src="/webguru-logo-dark.webp" alt="WebGuru" className="h-9 w-auto" />
-          </div>
-          <p className="text-wg-muted text-sm leading-relaxed max-w-xs mb-6">
-            CRM + IA + Automatizaciones para negocios de servicios.<br />
-            <span className="text-white/60 italic">Vende más con menos esfuerzo.</span>
-          </p>
-          <div className="flex flex-col gap-2 text-sm text-wg-muted">
-            <div className="flex items-center gap-2"><MapPin size={13} /> {CONTACT.address}</div>
-            <a className="flex items-center gap-2 hover:text-white transition-colors" href={`tel:+${CONTACT.whatsapp}`}>
-              <Phone size={13} /> {CONTACT.phoneDisplay}
-            </a>
-            <a className="flex items-center gap-2 hover:text-white transition-colors" href={`mailto:${CONTACT.email}`}>
-              <Mail size={13} /> {CONTACT.email}
-            </a>
-          </div>
+    <footer
+      className={`bg-[var(--ink)] text-[var(--bg)] min-h-[100svh] grid grid-rows-[auto_1fr_auto] ${reveal ? 'sticky bottom-0 z-0' : ''}`}>
+      {/* pt de 64px de la barra fija + 40px: con el footer destapado del todo, la
+          barra queda encima de su borde superior. */}
+      <div className="wrap grid grid-cols-2 md:grid-cols-4 gap-x-[var(--gutter)] gap-y-8 pt-[6.5rem] t-small">
+        <div>
+          <p className="font-semibold">WebGuru</p>
+          <p className="text-[#3B4558] mt-1.5">CRM, IA y automatizaciones para negocios de servicios.</p>
+          <address className="not-italic text-[#3B4558] mt-4 leading-relaxed">
+            {CONTACT.address}<br />
+            <a className="link" href={`tel:+${CONTACT.whatsapp}`}>{CONTACT.phoneDisplay}</a><br />
+            <a className="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </address>
         </div>
-
-        {[['Plataforma', plataforma], ['Empresa', empresa]].map(([heading, items]) => (
+        {[['Plataforma', plataforma], ['Rubros', rubros], ['Empresa', empresa]].map(([heading, items]) => (
           <div key={heading}>
-            <h2 className="font-semibold text-sm mb-4">{heading}</h2>
-            {/* py-2.5 keeps each row at a ~44px tap target without changing the
-                column's visual rhythm. */}
-            <ul className="-my-2 text-sm text-wg-muted">
-              {items.map(([label, href]) => (
-                <li key={label}>
-                  {isRoute(href)
-                    ? <Link to={href} className="hover:text-white transition-colors block py-2.5">{label}</Link>
-                    : <a href={href} className="hover:text-white transition-colors block py-2.5">{label}</a>}
-                </li>
-              ))}
-            </ul>
+            <h2 className="font-semibold mb-1.5">{heading}</h2>
+            <ul className="text-[#3B4558]">{items.map(item)}</ul>
           </div>
         ))}
       </div>
 
-      <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-xs text-wg-muted">© {new Date().getFullYear()} WebGuru. Todos los derechos reservados.</p>
-        <div className="flex items-center gap-2 font-mono text-xs text-wg-muted">
-          <div className="relative w-2 h-2">
-            <div className="absolute inset-0 rounded-full bg-emerald-400 ping-slow" />
-            <div className="relative w-2 h-2 rounded-full bg-emerald-400" />
-          </div>
-          Sistema operacional · 99.9% uptime
-        </div>
-        <div className="flex items-center gap-2 text-xs text-wg-muted">
-          <Globe size={11} /> 35+ clientes · 9 países
+      <div aria-hidden="true" />
+
+      <div className="wrap pb-6">
+        {/* El nombre corre de margen a margen sin cortarse: textLength lo
+            ajusta al ancho del viewBox, que escala con el contenedor. */}
+        <svg viewBox="0 0 1000 212" className="block w-full h-auto" role="img" aria-label="WebGuru">
+          <text x="0" y="200" textLength="1000" lengthAdjust="spacingAndGlyphs"
+            fill="currentColor"
+            style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 600, fontSize: 268, letterSpacing: '-0.04em' }}>
+            WebGuru
+          </text>
+        </svg>
+        {/* md:pr-20 deja libre la esquina del botón flotante de WhatsApp. */}
+        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 t-small text-[#3B4558] md:pr-20">
+          <span>© {new Date().getFullYear()} WebGuru</span>
+          <Link to="/terminos" className="link">Términos</Link>
+          <Link to="/privacidad" className="link">Privacidad</Link>
+          <span>35+ clientes en 9 países</span>
         </div>
       </div>
     </footer>
@@ -282,6 +254,8 @@ export function Footer() {
 
 /* ──────────────────────────────────────────
    BOTÓN FLOTANTE DE WHATSAPP
+   Flota de verdad sobre la página, así que lleva una sombra neutra (sin el
+   brillo verde de antes).
 ────────────────────────────────────────── */
 export function WhatsAppFab() {
   return (
@@ -290,14 +264,12 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"
-      className="fixed bottom-6 right-6 z-50 grid place-items-center rounded-full shadow-lg
-                 transition-transform duration-300 hover:scale-105 focus-visible:outline-none
-                 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2
-                 focus-visible:ring-offset-[#0A0E1A]"
+      className="fixed bottom-6 right-6 z-50 grid place-items-center rounded-full
+                 transition-transform duration-150 active:scale-95"
       style={{
         width: 56, height: 56,                 // ≥44px tap target
         background: '#25D366',                 // official WhatsApp green
-        boxShadow: '0 8px 28px rgba(37,211,102,0.35)',
+        boxShadow: '0 6px 20px rgba(0,0,0,0.35)',
       }}
     >
       {/* Official WhatsApp glyph (Simple Icons), inlined — no external request. */}
@@ -324,7 +296,7 @@ export function PageShell({ title, kicker, intro, updated, children }) {
           </h1>
           {intro && <p className="text-wg-muted text-lg leading-relaxed mb-4">{intro}</p>}
           {updated && (
-            <p className="font-mono text-xs text-wg-muted/70 mb-12">Última actualización: {updated}</p>
+            <p className="text-sm text-wg-muted mb-12">Última actualización: {updated}</p>
           )}
           <div className="wg-prose">{children}</div>
         </article>

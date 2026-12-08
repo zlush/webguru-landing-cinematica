@@ -230,7 +230,10 @@ export default function Clinicas() {
 
       <main>
         {/* ── Encabezado ── */}
-        <section className="px-6 md:px-12 pt-36 pb-16">
+        {/* overflow-x-clip: el halo (-m-8) sobresale 8px del borde en el
+            celular y generaba scroll horizontal. clip, no hidden: no crea
+            un contenedor de scroll. */}
+        <section className="px-6 md:px-12 pt-36 pb-16 overflow-x-clip">
           <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
               <span className="section-label mb-5 block">Clínicas dentales y estéticas</span>
