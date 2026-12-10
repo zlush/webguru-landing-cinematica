@@ -1,71 +1,100 @@
-import { StrictMode } from 'react'
+import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+/* Tipografías servidas desde el propio dominio. Antes venían de Google Fonts:
+   dos conexiones nuevas (googleapis para el CSS, gstatic para los archivos)
+   antes del primer pintado, ~800 ms bloqueando en móvil. Mismas familias y
+   pesos que se pedían allá; Jakarta va en su versión variable (400-800). */
+import '@fontsource-variable/plus-jakarta-sans/wght.css'
+import '@fontsource/cormorant-garamond/latin-400-italic.css'
+import '@fontsource/cormorant-garamond/latin-600-italic.css'
+import '@fontsource/cormorant-garamond/latin-700-italic.css'
+import '@fontsource/jetbrains-mono/latin-400.css'
+import '@fontsource/jetbrains-mono/latin-500.css'
 import './index.css'
 import { marcarDocumento } from './lib/movimiento.js'
 import App from './App.jsx'
-import Calculadora from './Calculadora.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
-import SobreNosotros from './pages/SobreNosotros.jsx'
-import Clinicas from './pages/Clinicas.jsx'
-import Inmobiliarias from './pages/Inmobiliarias.jsx'
-import Automotriz from './pages/Automotriz.jsx'
-import Partners from './pages/Partners.jsx'
-import Terminos from './pages/Terminos.jsx'
-import Privacidad from './pages/Privacidad.jsx'
 import NotFound from './pages/NotFound.jsx'
-import Blog from './pages/Blog.jsx'
-import QueEsUnCrm from './pages/articles/QueEsUnCrm.jsx'
-import AutomatizarWhatsapp from './pages/articles/AutomatizarWhatsapp.jsx'
-import GlosarioMarketing from './pages/articles/GlosarioMarketing.jsx'
-import EstrategiasMarketing from './pages/articles/EstrategiasMarketing.jsx'
-import TiposAnuncios from './pages/articles/TiposAnuncios.jsx'
-import QueEsElEngagement from './pages/articles/QueEsElEngagement.jsx'
-import SegmentacionClientes from './pages/articles/SegmentacionClientes.jsx'
-import QueEsUnCopywriter from './pages/articles/QueEsUnCopywriter.jsx'
-import QueEsUnWebinar from './pages/articles/QueEsUnWebinar.jsx'
-import PlaneacionEstrategica from './pages/articles/PlaneacionEstrategica.jsx'
-import EstudioDeMercado from './pages/articles/EstudioDeMercado.jsx'
-import EncuestaWhatsapp from './pages/articles/EncuestaWhatsapp.jsx'
-import CerradoPorVacaciones from './pages/articles/CerradoPorVacaciones.jsx'
-import PieDeFirma from './pages/articles/PieDeFirma.jsx'
+
+/* La home va en el paquete principal; cada otra página es su propio archivo.
+   Antes todo iba junto: quien abría la home descargaba los 14 artículos, los
+   rubros y la calculadora con recharts (1 MB de JS, 326 KB comprimido).
+
+   pagina() devuelve un componente que, una vez cargado su módulo, se dibuja
+   directo, sin pasar por Suspense. Eso importa en la primera carga: #root
+   trae el HTML prerenderizado y createRoot lo reemplaza; si la página
+   suspendiera, se vería un cuadro vacío entre medio. Por eso abajo se precarga
+   la página de la URL actual ANTES de render(). En la navegación interna sí
+   entra React.lazy, y como react-router 7 navega dentro de una transición,
+   la página anterior se queda en pantalla mientras llega la siguiente. */
+function pagina(cargar) {
+  let Modulo = null
+  const precargar = () => cargar().then(m => { Modulo = m.default; return m })
+  const Perezosa = lazy(precargar)
+  function Pagina(props) {
+    return Modulo ? <Modulo {...props} /> : <Perezosa {...props} />
+  }
+  return { elemento: <Pagina />, precargar }
+}
+
+// Debe coincidir con ROUTES en scripts/prerender.mjs (más /calculadora).
+const RUTAS = [
+  ['/calculadora', pagina(() => import('./Calculadora.jsx'))],
+  ['/sobre-nosotros', pagina(() => import('./pages/SobreNosotros.jsx'))],
+  ['/clinicas', pagina(() => import('./pages/Clinicas.jsx'))],
+  ['/inmobiliarias', pagina(() => import('./pages/Inmobiliarias.jsx'))],
+  ['/automotriz', pagina(() => import('./pages/Automotriz.jsx'))],
+  ['/partners', pagina(() => import('./pages/Partners.jsx'))],
+  ['/terminos', pagina(() => import('./pages/Terminos.jsx'))],
+  ['/privacidad', pagina(() => import('./pages/Privacidad.jsx'))],
+  ['/blog', pagina(() => import('./pages/Blog.jsx'))],
+  ['/blog/que-es-un-crm', pagina(() => import('./pages/articles/QueEsUnCrm.jsx'))],
+  ['/blog/automatizar-whatsapp-business-agendar-citas', pagina(() => import('./pages/articles/AutomatizarWhatsapp.jsx'))],
+  ['/blog/glosario-marketing-digital', pagina(() => import('./pages/articles/GlosarioMarketing.jsx'))],
+  ['/blog/estrategias-de-marketing-digital-para-pymes', pagina(() => import('./pages/articles/EstrategiasMarketing.jsx'))],
+  ['/blog/tipos-de-anuncios-publicitarios', pagina(() => import('./pages/articles/TiposAnuncios.jsx'))],
+  ['/blog/que-es-el-engagement', pagina(() => import('./pages/articles/QueEsElEngagement.jsx'))],
+  ['/blog/que-es-la-segmentacion-de-clientes', pagina(() => import('./pages/articles/SegmentacionClientes.jsx'))],
+  ['/blog/que-es-un-copywriter', pagina(() => import('./pages/articles/QueEsUnCopywriter.jsx'))],
+  ['/blog/que-es-un-webinar', pagina(() => import('./pages/articles/QueEsUnWebinar.jsx'))],
+  ['/blog/que-es-la-planeacion-estrategica', pagina(() => import('./pages/articles/PlaneacionEstrategica.jsx'))],
+  ['/blog/como-hacer-un-estudio-de-mercado', pagina(() => import('./pages/articles/EstudioDeMercado.jsx'))],
+  ['/blog/como-hacer-una-encuesta-en-whatsapp', pagina(() => import('./pages/articles/EncuestaWhatsapp.jsx'))],
+  ['/blog/mensaje-cerrado-por-vacaciones-whatsapp-business', pagina(() => import('./pages/articles/CerradoPorVacaciones.jsx'))],
+  ['/blog/como-crear-un-pie-de-firma-profesional', pagina(() => import('./pages/articles/PieDeFirma.jsx'))],
+]
 
 /* Antes del render: marca el <html> cuando la URL trae ?movimiento=1, para que
    el bloque de reduced-motion de index.css se deje saltar. Va acá y no dentro
    de un componente porque tiene que estar puesto antes del primer pintado. */
 marcarDocumento()
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<App />} />
-        <Route path="/calculadora" element={<Calculadora />} />
-        <Route path="/sobre-nosotros" element={<SobreNosotros />} />
-        <Route path="/clinicas" element={<Clinicas />} />
-        <Route path="/inmobiliarias" element={<Inmobiliarias />} />
-        <Route path="/automotriz" element={<Automotriz />} />
-        <Route path="/partners" element={<Partners />} />
-        <Route path="/terminos" element={<Terminos />} />
-        <Route path="/privacidad" element={<Privacidad />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/que-es-un-crm" element={<QueEsUnCrm />} />
-        <Route path="/blog/automatizar-whatsapp-business-agendar-citas" element={<AutomatizarWhatsapp />} />
-        <Route path="/blog/glosario-marketing-digital" element={<GlosarioMarketing />} />
-        <Route path="/blog/estrategias-de-marketing-digital-para-pymes" element={<EstrategiasMarketing />} />
-        <Route path="/blog/tipos-de-anuncios-publicitarios" element={<TiposAnuncios />} />
-        <Route path="/blog/que-es-el-engagement" element={<QueEsElEngagement />} />
-        <Route path="/blog/que-es-la-segmentacion-de-clientes" element={<SegmentacionClientes />} />
-        <Route path="/blog/que-es-un-copywriter" element={<QueEsUnCopywriter />} />
-        <Route path="/blog/que-es-un-webinar" element={<QueEsUnWebinar />} />
-        <Route path="/blog/que-es-la-planeacion-estrategica" element={<PlaneacionEstrategica />} />
-        <Route path="/blog/como-hacer-un-estudio-de-mercado" element={<EstudioDeMercado />} />
-        <Route path="/blog/como-hacer-una-encuesta-en-whatsapp" element={<EncuestaWhatsapp />} />
-        <Route path="/blog/mensaje-cerrado-por-vacaciones-whatsapp-business" element={<CerradoPorVacaciones />} />
-        <Route path="/blog/como-crear-un-pie-de-firma-profesional" element={<PieDeFirma />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </BrowserRouter>
-  </StrictMode>,
-)
+function render() {
+  createRoot(document.getElementById('root')).render(
+    <StrictMode>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<App />} />
+            {RUTAS.map(([ruta, { elemento }]) => (
+              <Route key={ruta} path={ruta} element={elemento} />
+            ))}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </StrictMode>,
+  )
+}
+
+// react-router compara sin distinguir mayúsculas y tolera la barra final.
+const actual = window.location.pathname.toLowerCase().replace(/\/+$/, '')
+const entrada = RUTAS.find(([ruta]) => ruta === actual)
+if (entrada) {
+  // Si el archivo no llega (red caída), se dibuja igual y React.lazy reintenta.
+  entrada[1].precargar().catch(() => {}).finally(render)
+} else {
+  render()
+}

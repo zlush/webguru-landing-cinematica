@@ -16,7 +16,7 @@ export default {
         },
       },
       fontFamily: {
-        sans:  ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui'],
+        sans:  ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui'],
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         mono:  ['"JetBrains Mono"', 'monospace'],
       },

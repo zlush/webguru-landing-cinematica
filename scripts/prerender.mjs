@@ -150,6 +150,10 @@ async function capture(shell) {
         // element only bloats the snapshot. The live app recreates it on mount.
         document.querySelectorAll('canvas').forEach(c => c.remove())
 
+        // Ver sinPrecargaDeVideo(): el estado "auto" del momento de la captura
+        // no puede quedar en el HTML estático.
+        document.querySelectorAll('#root video').forEach(v => v.setAttribute('preload', 'none'))
+
         // Belt and braces: clear any animation leftovers so nothing ends up
         // invisible or displaced in the static markup.
         document.querySelectorAll('#root [style]').forEach(el => {
@@ -188,6 +192,17 @@ async function capture(shell) {
   return ok > 0
 }
 
+/* Un <video> del snapshot nunca debe descargar por su cuenta.
+   La captura se toma con la página ya cargada, cuando el VideoScrub de la home
+   ya pasó su preload de "none" a "auto". Ese estado quedaba en el HTML estático
+   y el navegador bajaba los 528 KB del clip apenas leía la página, antes que
+   el JS y compitiendo con él, aunque el visitante nunca llegara a esa sección.
+   Con preload="none" el clip espera a que el componente lo pida. */
+function sinPrecargaDeVideo(markup) {
+  return markup.replace(/<video\b([^>]*)>/g, (_, attrs) =>
+    `<video preload="none"${attrs.replace(/\s+preload="[^"]*"/g, '')}>`)
+}
+
 /* ── PHASE 2: apply ── */
 async function apply(shell) {
   if (!existsSync(SNAP)) { note('no hay carpeta prerendered/ — nada que aplicar'); return 0 }
@@ -212,7 +227,7 @@ async function apply(shell) {
 
       const injected = [...snap.meta, ...snap.canonical, ...snap.jsonLd].join('\n  ')
       html = html.replace('</head>', `  ${injected}\n</head>`)
-      html = html.replace('<div id="root"></div>', `<div id="root">${snap.rootHtml}</div>`)
+      html = html.replace('<div id="root"></div>', `<div id="root">${sinPrecargaDeVideo(snap.rootHtml)}</div>`)
 
       const outDir = route === '/' ? DIST : join(DIST, route)
       await mkdir(outDir, { recursive: true })
