@@ -27,7 +27,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Salidas de los revisores de taste-skill (se regeneran)
-.taste-skill/*
-!.taste-skill/direction.json

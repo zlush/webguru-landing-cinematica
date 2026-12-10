@@ -15,14 +15,10 @@ export default {
           muted:  '#8899AA',
         },
       },
-      /* Una sola familia en todo el sitio (dirección «The product performs»,
-         2026-10-30). serif y mono apuntan a la misma a propósito: las páginas
-         interiores todavía usan font-serif y font-mono en títulos y etiquetas, y
-         así heredan la tipografía nueva sin cargar Cormorant ni JetBrains. */
       fontFamily: {
-        sans:  ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono:  ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans:  ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        mono:  ['"JetBrains Mono"', 'monospace'],
       },
       borderRadius: {
         '4xl': '2rem',
