@@ -1,0 +1,36 @@
+# WebGuru
+
+> CRM omnicanal para negocios de servicios: WhatsApp, Instagram, Facebook y correo en una sola bandeja, asistente de IA 24/7 que responde, califica y agenda, recordatorios anti no-show y automatizaciones. Empresa chilena con oficina en Av. Manquehue Sur 555, Las Condes, Santiago.
+
+Planes Esencial, Rendimiento y Enterprise, cotizados según alcance. Consultoría gratuita de 30 minutos, sin permanencia. Clientes en Chile, Colombia y México, entre ellos Clínica Rochefort, CIEO Dental, Dentyart y QRO Dental Co.
+
+## Rubros
+
+- [Clínicas dentales y estéticas](https://webguru.cl/clinicas): asistente de IA, agendamiento, recordatorios e integración con Dentalink, Medilink y Reservo
+- [Corredoras e inmobiliarias](https://webguru.cl/inmobiliarias)
+- [Automotoras y talleres](https://webguru.cl/automotriz)
+
+## Empresa
+
+- [Sobre nosotros](https://webguru.cl/sobre-nosotros)
+- [Partners](https://webguru.cl/partners)
+- [Calculadora](https://webguru.cl/calculadora): cuánto cuesta una hora vacía en la agenda
+
+## Guías
+
+- [¿Qué es un CRM y por qué tu negocio lo necesita urgentemente?](https://webguru.cl/blog/que-es-un-crm)
+- [Cómo automatizar tu WhatsApp Business para agendar citas 24/7](https://webguru.cl/blog/automatizar-whatsapp-business-agendar-citas)
+- [8 estrategias de marketing digital para pymes chilenas en 2026](https://webguru.cl/blog/estrategias-de-marketing-digital-para-pymes)
+- [Glosario de Marketing Digital: Engagement, Segmentación y más](https://webguru.cl/blog/glosario-marketing-digital)
+- [Blog](https://webguru.cl/blog)
+
+## Contacto
+
+- Correo: contacto@webguru.cl
+- Teléfono y WhatsApp: +56 9 4561 3260
+- [Agendar demo por WhatsApp](https://wa.me/56945613260)
+
+## Optional
+
+- [Términos](https://webguru.cl/terminos)
+- [Privacidad](https://webguru.cl/privacidad)

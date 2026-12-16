@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom'
 import { Navbar, Footer, WhatsAppFab } from '../components/Chrome'
 import { useSeo } from '../hooks/useSeo'
 
-/* vercel.json rewrites every path to index.html, so an unknown URL still answers
-   HTTP 200. Google reads that as a soft 404 and may index junk URLs, so this
-   route at least serves a real "not found" page and marks itself noindex. */
+/* Vercel responde 404 a toda URL que no tiene archivo en dist/ y sirve
+   dist/404.html (lo escribe scripts/prerender.mjs): la app arranca ahí y cae en
+   esta ruta. Antes vercel.json mandaba toda URL a index.html y una dirección
+   inexistente respondía 200 con la portada, un soft 404 para Google. */
 
 export default function NotFound() {
   useSeo({

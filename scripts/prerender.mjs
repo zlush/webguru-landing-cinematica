@@ -62,6 +62,15 @@ const ROUTES = [
   '/blog/como-crear-un-pie-de-firma-profesional',
 ]
 
+// Rutas de la app que no se prerenderizan. Desde que vercel.json dejó de mandar
+// toda URL a index.html (para que una dirección inexistente responda 404 de
+// verdad), cada ruta necesita su propio archivo en dist/. Estas reciben la
+// cáscara de la SPA, igual que una ruta de ROUTES cuyo snapshot falte o falle.
+// Una ruta nueva en src/main.jsx va en ROUTES o aquí: si no, responde 404.
+const SOLO_SPA = ['/calculadora']
+
+const SITIO = 'https://webguru.cl'
+
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json',
@@ -203,16 +212,53 @@ function sinPrecargaDeVideo(markup) {
     `<video preload="none"${attrs.replace(/\s+preload="[^"]*"/g, '')}>`)
 }
 
+async function escribirRuta(route, html) {
+  const outDir = route === '/' ? DIST : join(DIST, route)
+  await mkdir(outDir, { recursive: true })
+  await writeFile(join(outDir, 'index.html'), html, 'utf-8')
+}
+
+/* La cáscara de la SPA para una ruta sin snapshot: la app arranca y dibuja la
+   página en el navegador. El canonical se corrige a la URL de la ruta; useSeo
+   pone el resto de las etiquetas al cargar. */
+function cascara(shell, route) {
+  if (route === '/') return shell
+  return shell.replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${SITIO}${route}$2`)
+}
+
+/* 404 de verdad. Vercel responde 404 a toda URL sin archivo en dist/ y sirve
+   este. Es la cáscara de la SPA: la app arranca, no encuentra la ruta y dibuja
+   <NotFound />. Sin canonical (apuntaba a la portada) y con noindex. */
+async function escribir404(shell) {
+  let html = shell
+  html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>Página no encontrada | WebGuru</title>')
+  html = html.replace(/\s*<link\s+rel="canonical"[^>]*>/g, '')
+  html = html.replace(/\s*<meta\s+name="robots"[^>]*>/g, '')
+  html = html.replace('</head>', '  <meta name="robots" content="noindex" />\n</head>')
+  await writeFile(join(DIST, '404.html'), html, 'utf-8')
+  note('404.html escrito')
+}
+
 /* ── PHASE 2: apply ── */
 async function apply(shell) {
-  if (!existsSync(SNAP)) { note('no hay carpeta prerendered/ — nada que aplicar'); return 0 }
-  const files = (await readdir(SNAP)).filter(f => f.endsWith('.json'))
-  if (!files.length) { note('prerendered/ vacío'); return 0 }
+  // Toda ruta termina con un archivo, haya snapshot o no: sin el rewrite
+  // comodín de vercel.json, una ruta sin archivo respondería 404.
+  for (const route of SOLO_SPA) {
+    await escribirRuta(route, cascara(shell, route))
+    note(`${route}: cáscara de la SPA (no se prerenderiza)`)
+  }
+
+  const files = existsSync(SNAP) ? (await readdir(SNAP)).filter(f => f.endsWith('.json')) : []
+  if (!files.length) note('prerendered/ vacío o ausente — las rutas van con la cáscara de la SPA')
 
   let done = 0
   for (const route of ROUTES) {
     const f = fileFor(route)
-    if (!existsSync(f)) { note(`sin snapshot para ${route}`); continue }
+    if (!existsSync(f)) {
+      note(`sin snapshot para ${route} — va con la cáscara de la SPA`)
+      await escribirRuta(route, cascara(shell, route))
+      continue
+    }
     try {
       const snap = JSON.parse(await readFile(f, 'utf-8'))
       let html = shell
@@ -229,13 +275,12 @@ async function apply(shell) {
       html = html.replace('</head>', `  ${injected}\n</head>`)
       html = html.replace('<div id="root"></div>', `<div id="root">${sinPrecargaDeVideo(snap.rootHtml)}</div>`)
 
-      const outDir = route === '/' ? DIST : join(DIST, route)
-      await mkdir(outDir, { recursive: true })
-      await writeFile(join(outDir, 'index.html'), html, 'utf-8')
+      await escribirRuta(route, html)
       note(`aplicado ${route}`)
       done++
     } catch (err) {
-      note(`aplicar ${route} falló: ${err.message.split('\n')[0]}`)
+      note(`aplicar ${route} falló: ${err.message.split('\n')[0]} — va con la cáscara de la SPA`)
+      await escribirRuta(route, cascara(shell, route))
     }
   }
   return done
@@ -244,6 +289,8 @@ async function apply(shell) {
 async function main() {
   // Read once, before anything overwrites dist/index.html.
   const shell = await readFile(join(DIST, 'index.html'), 'utf-8')
+
+  await escribir404(shell)
 
   const captured = await capture(shell)
   note(captured ? 'captura OK, se aplican los snapshots frescos'

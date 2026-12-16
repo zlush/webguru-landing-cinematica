@@ -38,7 +38,8 @@ function pagina(cargar) {
   return { elemento: <Pagina />, precargar }
 }
 
-// Debe coincidir con ROUTES en scripts/prerender.mjs (más /calculadora).
+// Debe coincidir con ROUTES + SOLO_SPA en scripts/prerender.mjs: una ruta que
+// no esté allá no tiene archivo en dist/ y Vercel le responde 404.
 const RUTAS = [
   ['/calculadora', pagina(() => import('./Calculadora.jsx'))],
   ['/sobre-nosotros', pagina(() => import('./pages/SobreNosotros.jsx'))],
