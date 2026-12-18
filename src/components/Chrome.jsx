@@ -207,7 +207,7 @@ export function Footer() {
     ['Anti No-Show', anchor('features')],
     ['Sitios Web & Landings', anchor('features')],
     ['Automatizaciones', anchor('features')],
-    ['Calculadora de rentabilidad', '/calculadora'],
+    ['Calculadora de la brecha comercial', '/calculadora'],
     ...NICHE_ROUTES.map(n => [n.label, n.to]),
   ]
   const empresa = [

@@ -19,7 +19,7 @@ import NotFound from './pages/NotFound.jsx'
 
 /* La home va en el paquete principal; cada otra página es su propio archivo.
    Antes todo iba junto: quien abría la home descargaba los 14 artículos, los
-   rubros y la calculadora con recharts (1 MB de JS, 326 KB comprimido).
+   rubros y la calculadora de entonces, con recharts (1 MB de JS, 326 KB comprimido).
 
    pagina() devuelve un componente que, una vez cargado su módulo, se dibuja
    directo, sin pasar por Suspense. Eso importa en la primera carga: #root
@@ -41,7 +41,7 @@ function pagina(cargar) {
 // Debe coincidir con ROUTES + SOLO_SPA en scripts/prerender.mjs: una ruta que
 // no esté allá no tiene archivo en dist/ y Vercel le responde 404.
 const RUTAS = [
-  ['/calculadora', pagina(() => import('./Calculadora.jsx'))],
+  ['/calculadora', pagina(() => import('./pages/BrechaComercial.jsx'))],
   ['/sobre-nosotros', pagina(() => import('./pages/SobreNosotros.jsx'))],
   ['/clinicas', pagina(() => import('./pages/Clinicas.jsx'))],
   ['/inmobiliarias', pagina(() => import('./pages/Inmobiliarias.jsx'))],
