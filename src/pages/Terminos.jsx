@@ -51,7 +51,7 @@ export default function Terminos() {
       <p>
         Enviar el formulario o escribirnos por WhatsApp inicia una conversación
         comercial, sin costo ni obligación para ninguna de las partes. La demostración
-        de 30 minutos es gratuita. La prestación efectiva de servicios requiere un
+        de 60 minutos es gratuita. La prestación efectiva de servicios requiere un
         acuerdo posterior por escrito entre WebGuru y el cliente.
       </p>
 

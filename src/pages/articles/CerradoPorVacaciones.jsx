@@ -249,7 +249,7 @@ export default function CerradoPorVacaciones() {
       <p>
         Pero el mensaje es la parte fácil. Lo que define si pierdes clientes es
         tener registrado lo que llegó y volver a escribirles al regresar.{' '}
-        <Link to="/#contacto">Agenda 30 minutos sin costo</Link> y lo dejamos
+        <Link to="/#contacto">Agenda 60 minutos sin costo</Link> y lo dejamos
         funcionando antes de tus próximas vacaciones, o mira{' '}
         <Link to="/blog/automatizar-whatsapp-business-agendar-citas">
           cómo automatizar WhatsApp Business para agendar citas 24/7

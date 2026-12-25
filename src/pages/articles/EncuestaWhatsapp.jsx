@@ -211,7 +211,7 @@ export default function EncuestaWhatsapp() {
       <p>
         Y sobre todo, define antes qué vas a hacer con cada respuesta posible. Una
         encuesta sin acción asociada solo gasta la paciencia de tus clientes.{' '}
-        <Link to="/#contacto">Agenda 30 minutos sin costo</Link> y vemos cómo
+        <Link to="/#contacto">Agenda 60 minutos sin costo</Link> y vemos cómo
         automatizarla, o revisa{' '}
         <Link to="/blog/automatizar-whatsapp-business-agendar-citas">
           cómo automatizar WhatsApp Business para agendar citas

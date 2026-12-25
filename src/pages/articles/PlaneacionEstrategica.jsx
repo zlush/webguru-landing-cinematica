@@ -204,7 +204,7 @@ export default function PlaneacionEstrategica() {
       </p>
       <p>
         Lo demás es documentación.{' '}
-        <Link to="/#contacto">Agenda 30 minutos sin costo</Link> y vemos cómo
+        <Link to="/#contacto">Agenda 60 minutos sin costo</Link> y vemos cómo
         obtener los indicadores de tu proceso comercial sin armar planillas a
         mano, o empieza por{' '}
         <Link to="/blog/como-hacer-un-estudio-de-mercado">

@@ -207,7 +207,7 @@ export default function QueEsUnCrm() {
       </p>
       <p>
         Si quieres ver cómo se vería eso en tu operación,{' '}
-        <Link to="/#contacto">agenda una demostración gratuita de 30 minutos</Link>{' '}
+        <Link to="/#contacto">agenda una demostración gratuita de 60 minutos</Link>{' '}
         y mapeamos juntos dónde se te están escapando los clientes. También puedes
         seguir con la guía de{' '}
         <Link to="/blog/automatizar-whatsapp-business-agendar-citas">

@@ -210,7 +210,7 @@ export default function PieDeFirma() {
       <p>
         Y si le agregas un enlace medible, cada correo que manda tu equipo pasa a
         ser un punto de contacto que puedes contar.{' '}
-        <Link to="/#contacto">Agenda 30 minutos sin costo</Link> y vemos cómo
+        <Link to="/#contacto">Agenda 60 minutos sin costo</Link> y vemos cómo
         registrar esos contactos, o revisa las{' '}
         <Link to="/blog/estrategias-de-marketing-digital-para-pymes">
           estrategias de marketing digital para pymes

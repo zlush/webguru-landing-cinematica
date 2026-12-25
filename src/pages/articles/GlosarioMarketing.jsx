@@ -302,7 +302,7 @@ export default function GlosarioMarketing() {
       <p>
         Si quieres ver estas métricas sobre tu propio negocio,{' '}
         <Link to="/calculadora">prueba la calculadora de rentabilidad</Link> o{' '}
-        <Link to="/#contacto">agenda una demostración gratuita de 30 minutos</Link>.
+        <Link to="/#contacto">agenda una demostración gratuita de 60 minutos</Link>.
         Y si el término que más te interesó fue omnicanalidad, sigue con{' '}
         <Link to="/blog/que-es-un-crm">qué es un CRM y por qué lo necesitas</Link>.
       </p>

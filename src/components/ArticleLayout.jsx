@@ -78,7 +78,7 @@ export default function ArticleLayout({ article, children }) {
               ¿Quieres ver esto funcionando en tu negocio?
             </h2>
             <p className="text-sm text-wg-muted leading-relaxed mb-7 max-w-lg mx-auto">
-              Agenda 30 minutos sin costo. Mapeamos tu proceso comercial actual y te
+              Agenda 60 minutos sin costo. Mapeamos tu proceso comercial actual y te
               mostramos dónde se están escapando los clientes.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">

@@ -34,7 +34,7 @@ const pillars = [
 ]
 
 const steps = [
-  ['01', 'Consultoría gratuita', 'Una sesión de 30 minutos donde mapeamos tu proceso comercial actual y detectamos dónde se pierden los clientes.'],
+  ['01', 'Consultoría gratuita', 'Una sesión de 60 minutos donde mapeamos tu proceso comercial actual y detectamos dónde se pierden los clientes.'],
   ['02', 'Implementación en días', 'Configuramos el CRM, las automatizaciones y el asistente. No son proyectos de meses.'],
   ['03', 'Resultados medibles', 'Dashboard con leads, citas, tasa de cierre e ingresos. Si no se puede medir, no lo contamos como resultado.'],
 ]
@@ -194,7 +194,7 @@ export default function SobreNosotros() {
               ¿Vemos tu proceso comercial juntos?
             </h2>
             <p className="text-wg-muted leading-relaxed mb-9">
-              30 minutos, sin costo y sin compromiso. Salimos con un mapa de dónde se
+              60 minutos, sin costo y sin compromiso. Salimos con un mapa de dónde se
               te están escapando los clientes.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">

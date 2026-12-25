@@ -221,7 +221,7 @@ export default function SegmentacionClientes() {
       <p>
         Y hazla dinámica desde el principio: los segmentos que hay que actualizar
         a mano dejan de usarse.{' '}
-        <Link to="/#contacto">Agenda 30 minutos sin costo</Link> y vemos cómo
+        <Link to="/#contacto">Agenda 60 minutos sin costo</Link> y vemos cómo
         quedaría con tu base actual, o revisa las{' '}
         <Link to="/blog/estrategias-de-marketing-digital-para-pymes">
           ocho estrategias de marketing digital para pymes

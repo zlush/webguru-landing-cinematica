@@ -226,7 +226,7 @@ export default function TiposAnuncios() {
         Y todos comparten el mismo punto de fuga: el momento después del clic. Un
         anuncio que trae veinte contactos al mes a una bandeja que nadie revisa a
         tiempo es plata gastada.{' '}
-        <Link to="/#contacto">Agenda 30 minutos sin costo</Link> y revisamos qué
+        <Link to="/#contacto">Agenda 60 minutos sin costo</Link> y revisamos qué
         pasa con tus contactos después del clic, o mira las{' '}
         <Link to="/blog/estrategias-de-marketing-digital-para-pymes">
           ocho estrategias de marketing digital para pymes

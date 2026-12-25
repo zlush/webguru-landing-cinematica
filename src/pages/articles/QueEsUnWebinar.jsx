@@ -228,7 +228,7 @@ export default function QueEsUnWebinar() {
       <p>
         Si no tienes definido qué pasa con los asistentes al día siguiente, el
         webinar va a generar aplausos y ninguna venta.{' '}
-        <Link to="/#contacto">Agenda una demo de 30 minutos</Link> y armamos ese
+        <Link to="/#contacto">Agenda una demo de 60 minutos</Link> y armamos ese
         seguimiento, o revisa{' '}
         <Link to="/blog/que-es-la-segmentacion-de-clientes">
           cómo segmentar tu base

@@ -1572,7 +1572,7 @@ function Pricing() {
           </h2>
           <p className="text-wg-muted leading-relaxed">
             Cada plan se cotiza según el alcance de tu operación, porque no cuesta lo
-            mismo automatizar un canal que cinco. La consultoría de 30 minutos es
+            mismo automatizar un canal que cinco. La consultoría de 60 minutos es
             gratuita y de ahí sale el número exacto — <span className="text-white/80">sin permanencia
             y sin costo de salida</span>.
           </p>
@@ -1809,7 +1809,7 @@ function ContactFormSection() {
             Mapeamos y diseñamos tu <span className="font-serif italic font-semibold wg-gradient-text">sistema automatizado.</span>
           </h2>
           <p className="text-wg-muted text-lg max-w-md mx-auto lg:mx-0 leading-relaxed mb-8">
-            Completa el formulario para solicitar tu demostración de 30 minutos sin costo. Un experto analizará tu caso y te mostrará cómo escalar de manera eficiente.
+            Completa el formulario para solicitar tu demostración de 60 minutos sin costo. Un experto analizará tu caso y te mostrará cómo escalar de manera eficiente.
           </p>
           <div className="hidden lg:flex flex-col gap-4 text-sm text-wg-muted">
             <div className="flex items-center gap-2">
@@ -2058,7 +2058,7 @@ export default function App() {
   useSeo({
     title: 'WebGuru — CRM omnicanal, IA y automatizaciones para negocios de servicios',
     description:
-      'CRM con WhatsApp, Instagram y correo en una bandeja, asistente IA 24/7 y recordatorios que reducen las ausencias hasta 40%. 35+ clientes en 9 países. Demo gratis de 30 min.',
+      'CRM con WhatsApp, Instagram y correo en una bandeja, asistente IA 24/7 y recordatorios que reducen las ausencias hasta 40%. 35+ clientes en 9 países. Demo gratis de 60 min.',
     path: '/',
   })
 

@@ -220,7 +220,7 @@ export default function EstudioDeMercado() {
       <p>
         Y guarda todo lo que aprendas donde no se pierda: las frases, las
         objeciones y los precios que te dijeron valen para los próximos dos años.{' '}
-        <Link to="/#contacto">Agenda 30 minutos sin costo</Link> y vemos cómo
+        <Link to="/#contacto">Agenda 60 minutos sin costo</Link> y vemos cómo
         registrar eso en tu proceso comercial, o continúa con{' '}
         <Link to="/blog/que-es-la-planeacion-estrategica">
           planeación estratégica para pymes

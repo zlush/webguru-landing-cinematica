@@ -227,7 +227,7 @@ export default function AutomatizarWhatsapp() {
       </p>
       <p>
         Si quieres ver un flujo de agendamiento funcionando con tu propia agenda,{' '}
-        <Link to="/#contacto">agenda una demostración gratuita de 30 minutos</Link>.
+        <Link to="/#contacto">agenda una demostración gratuita de 60 minutos</Link>.
         Y si todavía estás decidiendo qué plataforma usar, parte por entender{' '}
         <Link to="/blog/que-es-un-crm">qué es un CRM y por qué lo necesitas</Link>.
       </p>

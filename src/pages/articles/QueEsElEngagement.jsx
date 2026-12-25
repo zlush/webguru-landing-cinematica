@@ -223,7 +223,7 @@ export default function QueEsElEngagement() {
       <p>
         Si tus publicaciones generan interacción pero no sabes cuántas de esas
         personas terminan escribiéndote,{' '}
-        <Link to="/#contacto">agenda una demo gratuita de 30 minutos</Link> y
+        <Link to="/#contacto">agenda una demo gratuita de 60 minutos</Link> y
         vemos cómo conectar lo uno con lo otro. También te puede servir{' '}
         <Link to="/blog/que-es-la-segmentacion-de-clientes">
           cómo segmentar tu base de clientes

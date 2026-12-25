@@ -274,7 +274,7 @@ export default function EstrategiasMarketing() {
       <p>
         Y ninguna de las ocho rinde si el contacto que generan se pierde en una
         bandeja sin responder.{' '}
-        <Link to="/#contacto">Agenda 30 minutos sin costo</Link> y revisamos dónde
+        <Link to="/#contacto">Agenda 60 minutos sin costo</Link> y revisamos dónde
         se está cayendo hoy tu proceso, o parte por entender{' '}
         <Link to="/blog/que-es-un-crm">qué es un CRM y por qué lo necesitas</Link>.
       </p>

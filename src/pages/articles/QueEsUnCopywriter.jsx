@@ -215,7 +215,7 @@ export default function QueEsUnCopywriter() {
       <p>
         Y recuerda que el mejor copy del mundo se desperdicia si el contacto que
         genera queda sin respuesta.{' '}
-        <Link to="/#contacto">Agenda 30 minutos sin costo</Link> y revisamos qué
+        <Link to="/#contacto">Agenda 60 minutos sin costo</Link> y revisamos qué
         pasa después de que alguien te escribe, o mira{' '}
         <Link to="/blog/tipos-de-anuncios-publicitarios">
           qué tipo de anuncio usar en cada etapa
