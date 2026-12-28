@@ -2,7 +2,7 @@ import { PageShell } from '../components/Chrome'
 import { CONTACT } from '../lib/site'
 import { useSeo, useJsonLd, breadcrumb } from '../hooks/useSeo'
 
-const UPDATED = '29 de julio de 2026'
+const UPDATED = '28 de diciembre de 2026'
 
 export default function Privacidad() {
   useSeo({
@@ -21,9 +21,10 @@ export default function Privacidad() {
       updated={UPDATED}
     >
       <div className="note">
-        <strong>En resumen:</strong> este sitio no usa cookies, no tiene analítica ni
-        píxeles publicitarios, y no te rastrea. Los únicos datos personales que
-        recogemos son los que escribes voluntariamente en el formulario de contacto.
+        <strong>En resumen:</strong> el sitio no usa cookies, analítica ni píxeles
+        publicitarios, con una sola excepción: la página webguru.cl/clinicas-agenda
+        usa el píxel de Meta, y solo si tú lo aceptas ahí. Los datos personales que
+        recogemos son los que escribes voluntariamente en nuestros formularios.
       </div>
 
       <h2>1. Quién es el responsable</h2>
@@ -46,6 +47,15 @@ export default function Privacidad() {
         <li><strong>Sitio web</strong> — opcional.</li>
         <li><strong>Mensaje libre</strong> sobre tu proceso comercial — opcional.</li>
       </ul>
+      <h3>En la página para clínicas</h3>
+      <p>
+        En webguru.cl/clinicas-agenda el formulario pide tu nombre, el nombre de la
+        clínica, tu WhatsApp, tu correo y cuánto podrías invertir al mes. Junto con
+        eso guardamos el resultado de la calculadora (horas vacías, días de atención
+        y valor por hora) y el nombre del anuncio desde el que llegaste. Si solo usas
+        la calculadora y no envías el formulario, no guardamos esas cifras. Si eliges
+        una hora, el calendario guarda además la fecha de tu reunión.
+      </p>
       <p>
         No pedimos ni almacenamos datos de tarjetas de crédito, RUT, direcciones
         particulares ni categorías sensibles de datos (salud, origen étnico,
@@ -65,6 +75,7 @@ export default function Privacidad() {
         <li>Contactarte para coordinar y realizar la demostración que solicitaste.</li>
         <li>Responder tus consultas y preparar una propuesta ajustada a tu caso.</li>
         <li>Dar seguimiento comercial sobre los servicios que consultaste.</li>
+        <li>Saber qué anuncios traen contactos y reuniones, como se explica en la sección 5.</li>
       </ul>
       <p>
         No vendemos, arrendamos ni cedemos tus datos a terceros para que te ofrezcan
@@ -79,13 +90,39 @@ export default function Privacidad() {
         <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
       </p>
 
-      <h2>5. Cookies y tecnologías de seguimiento</h2>
+      <h2 id="medicion">5. Cookies y medición de anuncios</h2>
       <p>
-        <strong>Este sitio no instala cookies propias ni de terceros</strong>, y no
-        utiliza almacenamiento local del navegador para identificarte. Tampoco hay
-        Google Analytics, Meta Pixel, ni ninguna otra herramienta de analítica o
-        remarketing. Por eso no verás un banner de cookies: no hay nada que
-        consentir.
+        <strong>El sitio no instala cookies propias ni de terceros</strong> y no tiene
+        Google Analytics, con la excepción de la página webguru.cl/clinicas-agenda,
+        que existe para nuestros anuncios.
+      </p>
+      <h3>El píxel de Meta, solo si aceptas</h3>
+      <p>
+        En esa página te preguntamos si podemos usar el píxel de Meta, la empresa de
+        Facebook e Instagram. Mientras no aceptes, no se carga. Si aceptas, Meta recibe
+        tu dirección IP, datos de tu navegador y tres avisos: que visitaste la página,
+        que usaste la calculadora y que enviaste el formulario, distinguiendo si tu
+        presupuesto mensual es menor a $200.000. Para eso instala las cookies _fbp y _fbc, que duran hasta 90 días. No le enviamos por ahí tu nombre,
+        tu correo, tu teléfono ni las cifras de la calculadora.
+      </p>
+      <p>
+        Guardamos tu respuesta en tu navegador para no volver a preguntarte. Puedes
+        cambiarla cuando quieras en «Medición de Meta», al final de esa página: si
+        dices que no, dejamos de medir y borramos esas cookies.
+      </p>
+      <h3>Los avisos desde nuestro CRM</h3>
+      <p>
+        Cuando un contacto califica, agenda una reunión o contrata, nuestro CRM le
+        avisa a Meta para saber qué anuncios funcionan. Ese aviso puede llevar datos de
+        contacto, como el correo y el teléfono, convertidos en un código que Meta
+        compara con sus propios usuarios. Si no quieres que lo hagamos contigo,
+        escríbenos a <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+      </p>
+      <h3>El calendario</h3>
+      <p>
+        El calendario para elegir tu hora es de nuestro CRM y se abre dentro de la
+        página solo después de enviar el formulario. Puede usar cookies propias para
+        funcionar.
       </p>
 
       <h2>6. Con quién compartimos datos</h2>
@@ -105,8 +142,13 @@ export default function Privacidad() {
           <tbody>
             <tr>
               <td>LeadConnector / GoHighLevel</td>
-              <td>CRM donde queda registrada tu solicitud</td>
+              <td>CRM donde queda registrada tu solicitud y el calendario de reuniones</td>
               <td>Todos los datos del formulario</td>
+            </tr>
+            <tr>
+              <td>Meta (Facebook e Instagram)</td>
+              <td>Medir nuestros anuncios, como explica la sección 5</td>
+              <td>Los avisos de la sección 5; el píxel, solo si lo aceptas</td>
             </tr>
             <tr>
               <td>Vercel</td>

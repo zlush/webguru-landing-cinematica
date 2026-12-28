@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto pierdes al mes en horas vacías? | WebGuru</title>
+<!-- Página de anuncios: fuera del menú, del sitemap y de los buscadores, a propósito. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Calcula cuánto pierde tu clínica al mes en horas vacías y mira cómo llenarlas con WebGuru.">
+<link rel="canonical" href="https://webguru.cl/clinicas-agenda">
+<meta name="theme-color" content="#0A0E1A">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:url" content="https://webguru.cl/clinicas-agenda">
+<meta property="og:title" content="¿Cuánto pierdes al mes en horas vacías?">
+<meta property="og:description" content="Calcula cuánto pierde tu clínica al mes en horas vacías y mira cómo llenarlas con WebGuru.">
+<meta property="og:image" content="https://webguru.cl/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#0A0E1A;--card:#161B2E;--line:#2E3656;--pur:#6C1BCE;--lil:#C9A8F5;--lav:#F1E9FB;--txt:#FBF9FE;--soft:#C4C2D6;--gray:#4E5468}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:var(--txt);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,5vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.8vw,42px);letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.w{max-width:1160px;margin:0 auto}
+.band{padding:clamp(44px,6vw,84px) max(5vw,20px)}
+.lav{background:var(--lav);color:var(--ink)}.lav p{color:var(--gray)}
+.pur{background:var(--pur)}
+header img{height:46px;width:auto;display:block;margin-left:-4px}
+.hero{padding-top:20px}
+.lead{color:var(--soft);font-size:18px;margin-top:14px;max-width:52ch}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 48px;align-items:start;margin-top:26px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+
+/* calculadora */
+.week{display:grid;gap:5px;margin-top:26px}
+.day{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:var(--soft)}
+.cells{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.cells i{height:clamp(16px,2.4vw,24px);border-radius:5px;background:var(--pur)}
+.cells i.e{background:transparent;border:2px dashed var(--lil)}
+.key{font-size:13px;color:var(--soft);margin-top:10px}
+.loss{margin-top:22px}
+.loss .big{font-size:clamp(46px,9vw,84px);letter-spacing:-.03em;line-height:1;margin-top:4px;font-variant-numeric:tabular-nums}
+.loss p{color:var(--soft)}
+.loss .hrs{margin-top:8px;font-size:17px;color:var(--txt)}
+.ctl{display:grid;gap:18px;margin-top:24px}
+.ctl label,.lb{font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ctl output{font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;font-weight:700;white-space:nowrap;flex:none}
+.ctl small,.hint{display:block;color:var(--soft);font-size:14px}
+input[type=range]{width:100%;height:44px;margin:0;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(var(--lil),var(--lil)) 0/var(--p,30%) 100% no-repeat #39416A}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:#39416A}
+input[type=range]::-moz-range-progress{height:8px;border-radius:9px;background:var(--lil)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:7px solid var(--pur);margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:7px solid var(--pur)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.seg label{display:block;position:relative;font-weight:600}
+.seg input,.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;min-height:46px;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.seg input:checked+span{background:var(--lil);color:var(--ink);border-color:var(--lil)}
+:focus-visible{outline:3px solid var(--lil);outline-offset:2px}
+.seg input:focus-visible+span,.opt input:focus-visible+span{outline:3px solid var(--pur);outline-offset:2px}
+
+/* formulario */
+.form{background:#FBF9FE;color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,30px);scroll-margin-top:16px}
+.form h2{font-size:26px}
+.form p{color:var(--gray)}
+.form h2+p{margin-top:10px}
+.f{display:grid;gap:14px;margin-top:20px}
+.f label.t{font-weight:600;font-size:15px;display:block;margin-bottom:5px}
+.f input[type=text],.f input[type=email],.f input[type=tel]{width:100%;min-height:50px;font:16px Inter,Arial,sans-serif;padding:10px 14px;border:1.5px solid #CDBDE6;border-radius:12px;background:#fff;color:var(--ink)}
+.f input.bad{border-color:#C2255C}
+.tel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+.tel b{min-height:50px;display:flex;align-items:center;padding:0 12px;border-radius:12px;background:var(--lav);font-weight:600}
+.er{color:#A61E4D;font-size:14px;font-weight:600;margin-top:5px}
+.opts{display:grid;gap:8px;border:0;padding:0;margin:0}
+.opts legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
+.opt{position:relative;display:block}
+.opt span{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border:1.5px solid #CDBDE6;border-radius:12px;background:#fff;font-weight:500}
+.opt span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #9B86BD}
+.opt input:checked+span{border-color:var(--pur);background:var(--lav);font-weight:600}
+.opt input:checked+span::before{border:6px solid var(--pur)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:14px;background:var(--pur);color:#fff;font:700 17px Inter,Arial,sans-serif;cursor:pointer;text-align:center}
+.form .btn{width:100%}
+.btn.inv{background:#fff;color:var(--pur)}
+.btn.txt{background:none;color:var(--pur);min-height:44px;font-size:15px}
+.fine{font-size:13px;line-height:1.45}.fine a{color:var(--pur)}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.slots button{min-height:60px;border:1.5px solid #CDBDE6;border-radius:12px;background:#fff;color:var(--ink);font:600 15px/1.3 Inter,Arial,sans-serif;cursor:pointer;padding:8px}
+.slots button:hover{border-color:var(--pur)}
+.tips{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.tips li{background:var(--lav);border-radius:14px;padding:14px 16px}
+.tips b{display:block}
+
+/* fugas */
+.leaks{margin-top:34px;border-top:2px solid var(--ink)}
+.leak{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 40px;padding:24px 0;border-bottom:2px solid #D8C6F1}
+.leak h3{font-size:clamp(21px,2.4vw,27px)}
+@media(max-width:700px){.leak{grid-template-columns:minmax(0,1fr)}}
+.leak p{font-size:17px}
+
+/* chat */
+.night{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:36px 64px;align-items:center}
+@media(max-width:900px){.night{grid-template-columns:minmax(0,1fr)}}
+.phone{background:#0B141A;border-radius:32px;border:9px solid #242A42;overflow:hidden;width:100%;max-width:440px;margin:0 auto}
+.phone .ph{background:#1F2C34;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.phone .ph i{width:38px;height:38px;border-radius:50%;background:var(--lil);display:grid;place-items:center;color:var(--ink);font:700 16px 'Space Grotesk',Arial}
+.phone .ph small{display:block;color:#9DB0BA;font-size:13px}
+.msgs{padding:16px 14px 20px;display:grid;gap:8px}
+.m{max-width:84%;padding:8px 12px 6px;border-radius:12px;background:#1F2C34;font-size:15px;line-height:1.4;justify-self:start}
+.m.me{background:#005C4B;justify-self:end}
+.m time{display:block;text-align:right;font-size:13px;color:#A9BAC2}
+.ficha{margin:4px 14px 18px;background:var(--lil);color:var(--ink);border-radius:14px;padding:12px 16px;font-size:15px}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.ticks li{padding-left:30px;position:relative;color:var(--soft)}
+.ticks li::before{content:"";position:absolute;left:3px;top:4px;width:8px;height:14px;border:solid var(--lil);border-width:0 3px 3px 0;transform:rotate(42deg)}
+
+/* voces */
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 36px;margin-top:34px}
+@media(max-width:800px){.voices{grid-template-columns:minmax(0,1fr)}}
+.voices figure{margin:0;display:flex;flex-direction:column;gap:16px}
+.voices blockquote{margin:0;font:500 20px/1.35 'Space Grotesk',Arial,sans-serif;color:var(--ink)}
+.voices figcaption{display:flex;gap:14px;align-items:center;color:var(--gray);margin-top:auto}
+.voices figcaption b{color:var(--ink);display:block}
+.voices img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+
+.team{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 60px;align-items:center}
+@media(max-width:700px){.team{grid-template-columns:minmax(0,1fr)}.team img{max-width:190px}}
+.team img{width:100%;border-radius:28px;display:block;border:5px solid #fff}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px;max-width:60ch}
+.steps b{display:block;font-size:18px}
+
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:18px;min-height:60px;padding:14px 0;display:flex;gap:16px;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 28px/1 'Space Grotesk',Arial;color:var(--lil)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);padding-bottom:20px;max-width:68ch}
+.end{margin-top:44px;display:grid;gap:20px;justify-items:start}
+footer{padding:22px max(5vw,20px) 34px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer a{color:var(--lil)}
+
+/* agenda, aviso de medición */
+.cal{width:100%;height:760px;border:0;border-radius:16px;margin-top:16px;background:#000;display:block}
+#s2:focus{outline:none}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn[disabled]{opacity:.65;cursor:progress}
+a.btn{text-decoration:none}
+.fail{margin-top:2px}.fail a{color:#A61E4D}
+.ask{position:fixed;z-index:9;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;background:#FBF9FE;color:var(--ink);border:1.5px solid #CDBDE6;border-radius:18px;padding:14px 16px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:14px;line-height:1.4}
+@media(min-width:901px){.ask{right:auto;max-width:520px}}
+.ask p{flex:1 1 260px}.ask a{color:var(--pur)}
+.ask div{display:flex;gap:8px;flex:1 0 auto}
+.ask button{flex:1;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--pur);background:#fff;color:var(--pur);font:700 14px Inter,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+footer button{background:none;border:0;padding:0;color:var(--lil);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
+@media(prefers-reduced-motion:no-preference){.cells i{transition:background .25s}html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="band hero"><div class="w">
+<header><img src="/webguru-logo-dark.webp" alt="WebGuru" width="117" height="46"></header>
+<div class="top">
+<main>
+<h1>Calcula cuánto pierdes al mes en horas vacías</h1>
+<p class="lead">Para clínicas dentales y estéticas. Mueve los tres controles y mira tu semana.</p>
+<div class="week" id="week" role="img" aria-label="Tu semana, con las horas vacías marcadas"></div>
+<p class="key">Cada cuadro es una hora. Los de borde punteado quedaron sin paciente.</p>
+<div class="loss" aria-live="polite">
+<p>Se te van cerca de</p>
+<div class="big" id="loss">$1.950.000</div>
+<p class="hrs" id="hrs">al mes, en 43 horas sin paciente.</p>
+</div>
+<div class="ctl">
+<div><label for="h"><span>Horas vacías al día</span><output id="hO" for="h">2</output></label>
+<small>Suma las de todos tus sillones o boxes.</small><input id="h" type="range" min="1" max="10" step="1" value="2"></div>
+<div role="radiogroup" aria-labelledby="dL"><span class="lb" id="dL">Días que atiendes a la semana</span>
+<div class="seg"><label><input type="radio" name="d" id="d5" value="5" checked><span>5 días</span></label><label><input type="radio" name="d" id="d6" value="6"><span>6 días</span></label><label><input type="radio" name="d" id="d7" value="7"><span>7 días</span></label></div></div>
+<div><label for="v"><span>Lo que cobras por hora de atención</span><output id="vO" for="v">$45.000</output></label>
+<small>Partimos con un ejemplo. Pon el promedio de tu clínica.</small><input id="v" type="range" min="15000" max="250000" step="5000" value="45000"></div>
+</div>
+</main>
+
+<section class="form" id="form" aria-label="Formulario">
+<div id="s1">
+<h2>¿Vemos cómo llenarlas?</h2>
+<p>Deja tus datos. Si te podemos ayudar, eliges una hora para verlo con nuestro equipo.</p>
+<form class="f" id="lead" novalidate>
+<div><label class="t" for="nom">Tu nombre</label><input id="nom" name="nom" type="text" autocomplete="name"><p class="er" hidden>Escribe tu nombre.</p></div>
+<div><label class="t" for="cli">Nombre de la clínica</label><input id="cli" name="cli" type="text" autocomplete="organization"><p class="er" hidden>Escribe el nombre de la clínica.</p></div>
+<div><label class="t" for="tel">WhatsApp</label><div class="tel"><b>+56</b><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="9 1234 5678"></div><p class="er" hidden>Faltan números: son 9, partiendo con 9.</p></div>
+<div><label class="t" for="mail">Correo</label><input id="mail" name="mail" type="email" autocomplete="email" placeholder="nombre@clinica.cl"><p class="er" hidden>Revisa el correo.</p></div>
+<fieldset class="opts" id="inv"><legend>¿Cuánto podrías invertir al mes para llenar esas horas?</legend>
+<label class="opt"><input type="radio" name="b" id="b0" value="0"><span>Menos de $200.000</span></label>
+<label class="opt"><input type="radio" name="b" id="b1" value="1"><span>Entre $200.000 y $400.000</span></label>
+<label class="opt"><input type="radio" name="b" id="b2" value="2"><span>Entre $400.000 y $700.000</span></label>
+<label class="opt"><input type="radio" name="b" id="b3" value="3"><span>Más de $700.000</span></label>
+<p class="er" hidden>Elige una opción.</p></fieldset>
+<div class="trap" aria-hidden="true"><label for="web2">No llenes este campo</label><input id="web2" name="web2" type="text" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit" id="send">Quiero llenar mis horas</button>
+<p class="er fail" id="fail" role="alert" hidden>No pudimos guardar tus datos. Prueba de nuevo o <a id="failWa" href="https://wa.me/56945613260">escríbenos por WhatsApp</a>.</p>
+<p class="fine">Usamos tus datos para escribirte por WhatsApp y correo sobre esta consulta. <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a></p>
+</form>
+</div>
+<div id="s2" tabindex="-1" hidden></div>
+</section>
+</div>
+</div></div>
+
+<section class="band lav"><div class="w">
+<h2>Tres momentos en que se te vacía una hora</h2>
+<div class="leaks">
+<div class="leak"><h3>Preguntó a las 10 de la noche y nadie le contestó</h3><p>Al otro día ya tiene hora en otra parte. El asistente contesta tu WhatsApp y tu Instagram a cualquier hora, y le ofrece las horas que tienes libres.</p></div>
+<div class="leak"><h3>Agendó, se le olvidó y no llegó</h3><p>El sillón queda parado y esa hora no vuelve. El asistente confirma cada cita el día anterior, así te enteras antes y alcanzas a mover la agenda.</p></div>
+<div class="leak"><h3>Terminó su tratamiento y nadie le escribió más</h3><p>Le tocaba control a los seis meses y no se acordó. Le mandamos el recordatorio por WhatsApp cuando le toca volver.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="w night">
+<div>
+<h2>Son las 22:04 y tu clínica acaba de llenar una hora</h2>
+<p class="lead">Tú estás comiendo con tu familia. La paciente pregunta, elige y queda agendada.</p>
+<ul class="ticks">
+<li>Responde con tus precios, tus horarios y tu forma de hablar.</li>
+<li>No da indicaciones médicas. Eso lo pasa a tu equipo.</li>
+<li>Cuando no sabe algo, avisa a una persona de la clínica.</li>
+</ul>
+</div>
+<div>
+<div class="phone">
+<div class="ph"><i>C</i><div><b>Tu clínica</b><small>WhatsApp</small></div></div>
+<div class="msgs">
+<div class="m">Hola! Cuánto sale una limpieza? Me duele un poco una muela también<time>22:04</time></div>
+<div class="m me">Hola Cami! La limpieza sale $35.000<time>22:04</time></div>
+<div class="m me">Lo de la muela que te la mire la doctora en la misma visita. Te acomoda mañana 12:00 o el jueves 18:30?<time>22:04</time></div>
+<div class="m">Jueves 18:30 porfa<time>22:06</time></div>
+<div class="m me">Listo, quedaste para el jueves a las 18:30. El miércoles te escribo para confirmar<time>22:06</time></div>
+</div>
+<div class="ficha"><b>Tu agenda, jueves 18:30</b><br>Camila, limpieza y revisión</div>
+</div>
+<p class="key" style="text-align:center">Conversación de ejemplo</p>
+</div>
+</div></section>
+
+<section class="band lav"><div class="w">
+<h2>Lo cuentan otras clínicas</h2>
+<div class="voices">
+<figure><blockquote>“Pueden resolver todas las dudas más repetitivas que hacen los pacientes y mi asistente se dedica a lo que es más importante.”</blockquote><figcaption><img src="/clinicas-agenda/rochefort.webp" alt=""><span><b>Gunther Rochefort</b>Clínica Rochefort, Santiago</span></figcaption></figure>
+<figure><blockquote>“Me ha traído un aumento en las ventas, en la facturación. Es increíble la cantidad de clientes que nos llegan.”</blockquote><figcaption><img src="/clinicas-agenda/apolo.webp" alt=""><span><b>Dr. Ignacio Beltrán</b>Clínica Apolo</span></figcaption></figure>
+<figure><blockquote>“Mis hijos quedaron asombrados con el asistente virtual: hablaron en coreano, alemán e inglés y no podían creer lo avanzado que estaba.”</blockquote><figcaption><img src="/clinicas-agenda/dentyart.webp" alt=""><span><b>Liliana Martínez</b>Dentyart, Bogotá</span></figcaption></figure>
+</div>
+</div></section>
+
+<section class="band pur"><div class="w team">
+<img src="/clinicas-agenda/guru.webp" alt="El Conversion Guru de WebGuru, un anciano de barba blanca con lentes oscuros">
+<div>
+<h2>Tú no instalas nada. Lo hace nuestro equipo.</h2>
+<ol class="steps">
+<li><b>Miramos tu agenda contigo</b>Una videollamada de 60 minutos para ver dónde se te van las horas.</li>
+<li><b>Lo dejamos andando</b>Cargamos tus tratamientos, precios y horarios. Toma entre dos y cuatro semanas.</li>
+<li><b>Lo ajustamos con conversaciones reales</b>La primera semana leemos juntos lo que respondió y corregimos lo que haga falta.</li>
+</ol>
+<p style="margin-top:24px;font-weight:600">Hemos trabajado con más de 60 empresas en 9 países.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="w">
+<h2 style="margin-bottom:20px">Antes de que preguntes</h2>
+<details><summary>¿Cuánto cuesta?</summary><p>El asistente parte en 8 UF + IVA al mes, cerca de $333.000 más IVA. Con tus números, eso se paga con <b id="pay">9 horas</b> llenas al mes, antes de tus costos. La puesta en marcha son 8 UF una vez, y no se cobra si tomas 6 meses en 6 cuotas sin interés. El recordatorio de los seis meses y las campañas para que vuelvan tus pacientes son 3 UF más al mes.</p></details>
+<details><summary>Ya tengo un software de agenda, ¿lo pierdo?</summary><p>No. Tu software sigue siendo la ficha del paciente. En la reunión revisamos si se puede conectar con el asistente y te lo decimos antes de partir.</p></details>
+<details><summary>¿Y si le responde mal a un paciente?</summary><p>Responde solo con la información que tú le das. Antes de partir definimos contigo qué contesta y qué pasa siempre a una persona.</p></details>
+<details><summary>¿Mis pacientes van a saber que es un asistente?</summary><p>Si preguntan, dice la verdad y ofrece pasarlos con alguien de tu equipo.</p></details>
+<div class="end"><h2>Mañana <span id="endH">se te vacían 2 horas</span> más</h2><button class="btn inv" type="button" id="goForm">Quiero llenar mis horas</button></div>
+</div></section>
+<footer><div class="w">WebGuru, Av. Manquehue Sur 555, Las Condes, Santiago. <a href="/privacidad">Privacidad</a> · <button type="button" id="again">Medición de Meta</button></div></footer>
+
+<div class="ask" id="ask" role="region" aria-label="Medición de la visita" hidden>
+<p>¿Podemos usar el píxel de Meta para saber qué anuncios funcionan? La página sirve igual si dices que no. <a href="/privacidad#medicion" target="_blank" rel="noopener">Más detalle</a></p>
+<div><button type="button" id="askNo">No, gracias</button><button type="button" id="askSi">Sí, acepto</button></div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-CL');
+const DIAS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const ORD=[4,9,1,7,11,2,6,0,10,5,8,3];
+const PLAN=8*41654.38*1.19; // 8 UF con IVA, UF del 28 de diciembre de 2026
+// Va al flujo del CRM «Página de anuncios clínicas: recibir formulario».
+const HOOK='https://services.leadconnectorhq.com/hooks/LkfSBtiKQRBvcEILtZlA/webhook-trigger/c1a7d3e2-5b84-4f6a-9d21-7e0b4c8f1a36';
+const CAL='https://link.webguru.cl/widget/booking/RPCHUG9iVaUiwpasoouA';
+const PIXEL='4283490228573975';
+const TRAMO=['Menos de $200.000','Entre $200.000 y $400.000','Entre $400.000 y $700.000','Más de $700.000'];
+const wa=t=>'https://wa.me/56945613260?text='+encodeURIComponent(t);
+
+/* Medición de Meta: el píxel se carga solo si la persona acepta, y solo en esta
+   página. Sin aceptación no sale nada hacia Meta. No se le mandan nombre, correo
+   ni teléfono, y autoConfig va apagado para que no lea los botones ni el formulario. */
+const LLAVE='wg-medicion-meta';
+const mem={get(){try{return localStorage.getItem(LLAVE)}catch{return null}},set(v){try{localStorage.setItem(LLAVE,v)}catch{}}};
+let mide=false;
+function pixel(){
+  if(!window.fbq){
+    const q=window.fbq=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)};
+    window._fbq=q;q.push=q;q.loaded=true;q.version='2.0';q.queue=[];
+    const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.append(s);
+    fbq('consent','grant');fbq('set','autoConfig',false,PIXEL);fbq('init',PIXEL);fbq('track','PageView');
+  }else fbq('consent','grant');
+  mide=true;if(uso)meta('trackCustom','UsoCalculadora');
+}
+const meta=(tipo,ev,datos)=>{if(mide)fbq(tipo,ev,datos||{})};
+let uso=false;
+const usoCalc=()=>{if(!uso){uso=true;meta('trackCustom','UsoCalculadora')}};
+$('askSi').onclick=()=>{mem.set('si');$('ask').hidden=true;pixel()};
+$('askNo').onclick=()=>{mem.set('no');$('ask').hidden=true;mide=false;window.fbq?.('consent','revoke');for(const c of ['_fbp','_fbc'])for(const d of ['','; domain=.webguru.cl'])document.cookie=c+'=; max-age=0; path=/'+d};
+$('again').onclick=()=>{$('ask').hidden=false;$('askNo').focus()};
+if(mem.get()==='si')pixel();else if(mem.get()!=='no')$('ask').hidden=false;
+
+// De qué anuncio llegó, según los parámetros que Meta agrega al enlace.
+const anuncio=(()=>{const p=new URLSearchParams(location.search);return ['utm_source','utm_campaign','utm_content'].map(k=>(p.get(k)||'').replace(/[<>{}]/g,'').slice(0,80)).filter(Boolean).join(' / ')||'directo'})();
+let cur={};
+const round=n=>n>=1e6?Math.round(n/5e4)*5e4:Math.round(n/1e4)*1e4;
+function calc(){
+  const h=+$('h').value,v=+$('v').value,d=+document.querySelector('[name=d]:checked').value;
+  const hrs=Math.round(h*d*52/12),loss=round(h*d*52/12*v);
+  cur={h,v,d,hrs,loss};
+  $('hO').textContent=h;$('vO').textContent=fmt(v);
+  for(const e of [$('h'),$('v')])e.style.setProperty('--p',((e.value-e.min)/(e.max-e.min)*100)+'%');
+  $('loss').textContent=fmt(loss);
+  $('hrs').textContent=`al mes, en ${hrs} horas sin paciente.`;
+  $('week').innerHTML=DIAS.slice(0,d).map((n,i)=>{const off=new Set(ORD.slice(0).map(x=>(x+i*5)%12).slice(0,h));return `<div class="day"><span>${n}</span><div class="cells">${Array.from({length:12},(_,c)=>`<i class="${off.has(c)?'e':''}"></i>`).join('')}</div></div>`}).join('');
+  const p=Math.ceil(PLAN/v);$('pay').textContent=p+(p===1?' hora':' horas');
+  $('endH').textContent=h===1?'se te vacía 1 hora':`se te vacían ${h} horas`;
+}
+for(const e of [$('h'),$('v'),$('d5'),$('d6'),$('d7')])e.addEventListener('input',()=>{calc();usoCalc()});
+calc();
+
+const err=(el,bad)=>{const p=el.closest('div:not(.tel),fieldset').querySelector('.er');p.hidden=!bad;el.classList?.toggle('bad',bad);if(el.matches('input'))el.setAttribute('aria-invalid',bad);return bad};
+const tel=()=>$('tel').value.replace(/\D/g,'').replace(/^56(?=9\d{8}$)/,'');
+async function enviar(b){
+  const [n,...ap]=$('nom').value.trim().split(/\s+/),cli=$('cli').value.trim(),mail=$('mail').value.trim(),fono='+56'+tel();
+  const yo={n,ap:ap.join(' '),cli,mail,fono};
+  if($('web2').value){show(b,yo);return} // lo llenó un robot: no llega al CRM
+  $('send').disabled=true;$('send').textContent='Enviando…';$('fail').hidden=true;
+  try{
+    const r=await fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({firstName:n,lastName:yo.ap,email:mail,phone:fono,companyName:cli,investment:TRAMO[b],calculation:`Cerca de ${fmt(cur.loss)} al mes, ${cur.hrs} horas vacías (${cur.h} al día, ${cur.d} días, ${fmt(cur.v)} por hora)`,ad:anuncio})});
+    if(!r.ok)throw 0;
+    if(b===0)meta('trackCustom','BajoPresupuesto');else meta('track','Lead',{content_name:'clinicas-agenda'});
+    show(b,yo);
+  }catch{
+    $('failWa').href=wa(`Hola, soy ${n} de ${cli}. Vengo de la calculadora de horas vacías`);$('fail').hidden=false;
+  }finally{$('send').disabled=false;$('send').textContent='Quiero llenar mis horas'}
+}
+$('lead').addEventListener('submit',e=>{
+  e.preventDefault();
+  const b=document.querySelector('[name=b]:checked');
+  const bad=[err($('nom'),$('nom').value.trim().length<2)&&$('nom'),err($('cli'),$('cli').value.trim().length<2)&&$('cli'),err($('tel'),!/^9\d{8}$/.test(tel()))&&$('tel'),err($('mail'),!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('mail').value.trim()))&&$('mail'),err($('inv'),!b)&&$('b0')].filter(Boolean);
+  if(bad.length){bad[0].focus();return}
+  enviar(+b.value);
+});
+const mk=(t,x,c)=>{const n=document.createElement(t);n.textContent=x;if(c)n.className=c;return n};
+function show(b,{n,ap,cli,mail,fono}){
+  const s=$('s2');s.replaceChildren();
+  const calcTxt=`Tu cálculo: cerca de ${fmt(cur.loss)} al mes, en ${cur.hrs} horas.`;
+  if(b===0){
+    s.append(mk('h2',`Gracias, ${n}. Parte por esto, que es gratis`),mk('p',calcTxt),mk('p','Nuestro plan para clínicas parte en 8 UF + IVA al mes, así que todavía no te conviene una reunión.'));
+    const u=document.createElement('ul');u.className='tips';
+    for(const [t,x] of [['Confirma cada hora el día anterior','Un WhatsApp corto que pida responder sí o no.'],['Ten una lista de quienes quieren antes','Cuando alguien avisa que no puede, les escribes a ellos primero.'],['Activa el mensaje de ausencia','WhatsApp Business lo trae gratis. Di a qué hora vas a contestar mañana.']]){const l=mk('li','');l.append(mk('b',t),document.createTextNode(x));u.append(l)}
+    s.append(u);
+  }else if(b===1){
+    const a=mk('a','Seguir por WhatsApp','btn');a.style.marginTop='18px';a.target='_blank';a.rel='noopener';
+    a.href=wa(`Hola, soy ${n} de ${cli}. Con la calculadora me salió que pierdo cerca de ${fmt(cur.loss)} al mes en horas vacías`);
+    s.append(mk('h2',`Listo, ${n}. Sigamos por WhatsApp`),mk('p',`${calcTxt} Te hacemos un par de preguntas cortas y, si te podemos ayudar, eliges ahí mismo tu hora.`),a);
+  }else{
+    const f=document.createElement('iframe');f.className='cal';f.title='Calendario para elegir tu hora';
+    f.src=CAL+'?'+new URLSearchParams({first_name:n,last_name:ap,email:mail,phone:fono});
+    const o=mk('p','¿No te acomoda ninguna hora? ','fine'),l=mk('a','Escríbenos por WhatsApp');o.style.marginTop='12px';l.target='_blank';l.rel='noopener';
+    l.href=wa(`Hola, soy ${n} de ${cli}. Quiero ver mis horas vacías con ustedes, pero no me acomodó ninguna hora del calendario`);o.append(l);
+    s.append(mk('h2',`Listo, ${n}. Elige tu hora`),mk('p',`${calcTxt} Lo vemos en una videollamada de 60 minutos.`),f,o);
+  }
+  $('s1').hidden=true;s.hidden=false;$('form').scrollIntoView();s.focus({preventScroll:true});
+}
+$('goForm').onclick=()=>$('form').scrollIntoView();
+}
+</script>
+</body>
+</html>
