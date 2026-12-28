@@ -381,10 +381,10 @@ function show(b,{n,ap,cli,mail,fono}){
     s.append(mk('h2',`Listo, ${n}. Sigamos por WhatsApp`),mk('p',`${calcTxt} Te hacemos un par de preguntas cortas y, si te podemos ayudar, eliges ahí mismo tu hora.`),a);
   }else{
     const f=document.createElement('iframe');f.className='cal';f.title='Calendario para elegir tu hora';
-    f.src=CAL+'?'+new URLSearchParams({first_name:n,last_name:ap,email:mail,phone:fono});
+    f.src=CAL+'?'+new URLSearchParams({first_name:n,last_name:ap,email:mail,phone:fono,organization:cli});
     const o=mk('p','¿No te acomoda ninguna hora? ','fine'),l=mk('a','Escríbenos por WhatsApp');o.style.marginTop='12px';l.target='_blank';l.rel='noopener';
     l.href=wa(`Hola, soy ${n} de ${cli}. Quiero ver mis horas vacías con ustedes, pero no me acomodó ninguna hora del calendario`);o.append(l);
-    s.append(mk('h2',`Listo, ${n}. Elige tu hora`),mk('p',`${calcTxt} Lo vemos en una videollamada de 60 minutos.`),f,o);
+    s.append(mk('h2',`Listo, ${n}. Elige tu hora`),mk('p',`${calcTxt} Lo vemos en una videollamada de 60 minutos. Tus datos ya van puestos: elige el día, la hora y toca «Agenda tu hora».`),f,o);
   }
   $('s1').hidden=true;s.hidden=false;$('form').scrollIntoView();s.focus({preventScroll:true});
 }
