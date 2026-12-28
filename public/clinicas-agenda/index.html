@@ -351,7 +351,7 @@ async function enviar(b){
   if($('web2').value){show(b,yo);return} // lo llenó un robot: no llega al CRM
   $('send').disabled=true;$('send').textContent='Enviando…';$('fail').hidden=true;
   try{
-    const r=await fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({firstName:n,lastName:yo.ap,email:mail,phone:fono,companyName:cli,investment:TRAMO[b],calculation:`Cerca de ${fmt(cur.loss)} al mes, ${cur.hrs} horas vacías (${cur.h} al día, ${cur.d} días, ${fmt(cur.v)} por hora)`,ad:anuncio})});
+    const r=await fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({firstName:n,lastName:yo.ap,email:mail,phone:fono,companyName:cli,investment:TRAMO[b],amount:fmt(cur.loss),calculation:`Cerca de ${fmt(cur.loss)} al mes, ${cur.hrs} horas vacías (${cur.h} al día, ${cur.d} días, ${fmt(cur.v)} por hora)`,ad:anuncio})});
     if(!r.ok)throw 0;
     if(b===0)meta('trackCustom','BajoPresupuesto');else meta('track','Lead',{content_name:'clinicas-agenda'});
     show(b,yo);
